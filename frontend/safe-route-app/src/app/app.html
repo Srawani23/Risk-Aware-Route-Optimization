@@ -1,0 +1,125 @@
+<div class="dashboard">
+
+  <!-- Header -->
+  <div class="header">
+    <h1>🛡️ Safe Route Checker</h1>
+    <p>Smart safety prediction based on location & time</p>
+  </div>
+
+  <!-- Input Panel -->
+  <div class="input-card row">
+
+    <div class="col-md-5">
+      <input type="text" class="form-control"
+        placeholder="Enter location (e.g. Bandra)"
+        [(ngModel)]="location">
+    </div>
+
+    <div class="col-md-3">
+      <select class="form-control" [(ngModel)]="time">
+        <option value="0">Day ☀️</option>
+        <option value="1">Night 🌙</option>
+      </select>
+    </div>
+
+    <div class="col-md-4">
+      <button class="btn btn-primary w-100" (click)="checkRisk()">
+        {{ loading ? 'Checking...' : 'Check Risk' }}
+      </button>
+    </div>
+
+  </div>
+
+  <!-- Result + Analysis Panel -->
+  <div class="row analysis-section">
+
+    <!-- LEFT: Risk Panel (ALWAYS PRESENT → no shifting issue) -->
+    <div class="col-md-4">
+
+      <!-- When result exists -->
+      <div class="risk-panel" *ngIf="result; else placeholder">
+
+        <h4>Risk Level</h4>
+
+        <div class="risk-status"
+          [ngClass]="{
+            'safe': result.includes('Safe'),
+            'moderate': result.includes('Moderate'),
+            'danger': result.includes('Danger')
+          }">
+
+          {{ result }}
+
+        </div>
+
+        <div class="summary">
+          <p><strong>Time:</strong> {{ time == 0 ? 'Day ☀️' : 'Night 🌙' }}</p>
+          <p><strong>Advice:</strong> {{ advice }}</p>
+        </div>
+
+        <p><strong>Confidence:</strong> {{ confidence | number:'1.0-2' }}%</p>
+        <div class="confidence-bar">
+        <div class="confidence-fill"
+       [style.width.%]="confidence"
+       [ngStyle]="{
+         'background': result.includes('Danger') ? '#ef4444' :
+                      result.includes('Moderate') ? '#f59e0b' :
+                      '#22c55e'
+       }">
+  </div>
+</div>
+
+        <!-- ✅ PROFESSIONAL LEGEND (Step 2 added here) -->
+        <div class="legend-card">
+
+          <h5>📊 Risk Indicator</h5>
+
+          <div class="legend-row">
+            <span class="dot green"></span>
+            <div>
+              <strong>Safe</strong>
+              <p>Low crime risk, suitable for travel</p>
+            </div>
+          </div>
+
+          <div class="legend-row">
+            <span class="dot orange"></span>
+            <div>
+              <strong>Moderate</strong>
+              <p>Stay alert, avoid isolated areas</p>
+            </div>
+          </div>
+
+          <div class="legend-row">
+            <span class="dot red"></span>
+            <div>
+              <strong>Danger</strong>
+              <p>High risk zone, avoid travel if possible</p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Placeholder (before clicking button) -->
+      <ng-template #placeholder>
+        <div class="risk-panel empty-panel">
+          <p style="opacity: 0.5; text-align: center;">
+            Enter a location to see risk analysis
+          </p>
+        </div>
+      </ng-template>
+
+    </div>
+
+    <!-- RIGHT: Map (ALWAYS visible) -->
+    <div class="col-md-8">
+      <div class="map-container">
+        <div id="map"></div>
+      </div>
+    </div>
+
+  </div>
+
+</div>

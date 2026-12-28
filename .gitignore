@@ -1,0 +1,29 @@
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-error.log
+
+# Angular
+.angular/
+dist/
+coverage/
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+env/
+.venv/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# IDE and system files
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

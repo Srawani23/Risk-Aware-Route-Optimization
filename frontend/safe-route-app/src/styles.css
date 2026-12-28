@@ -1,0 +1,169 @@
+body {
+  background: linear-gradient(135deg, #0f172a, #020617);
+  color: white;
+}
+
+/* Layout */
+.dashboard {
+  padding: 20px;
+}
+
+.header h1 {
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.header p {
+  color: #94a3b8;
+  font-size: 16px;
+}
+
+/* Input Card */
+.input-card,
+.risk-panel {
+  background: rgba(30, 41, 59, 0.6);
+  backdrop-filter: blur(10px);
+  border-radius: 15px;
+  padding: 20px;
+  border: 1px solid rgba(255,255,255,0.05);
+}
+.risk-panel h4 {
+  margin-bottom: 10px;
+}
+
+.risk-status {
+  font-size: 22px;
+  font-weight: bold;
+  margin: 10px 0;
+  padding: 10px;
+  border-radius: 10px;
+}
+
+.safe {
+  background: linear-gradient(90deg, #16a34a, #22c55e);
+}
+
+.moderate {
+  background: linear-gradient(90deg, #f59e0b, #fbbf24);
+}
+
+.danger {
+  background: linear-gradient(90deg, #dc2626, #ef4444);
+}
+
+.summary {
+  margin-top: 10px;
+  font-size: 14px;
+  color: #cbd5f5;
+}
+
+/* Map */
+.map-container {
+  position: relative;
+  border: 1px solid rgba(255,255,255,0.05);
+}
+
+#map {
+  height: 400px;
+  width: 100%;
+  border-radius: 15px;
+  box-shadow: 0 4px 25px rgba(0,0,0,0.4);
+}
+
+.analysis-section {
+  margin-top: 20px;
+}
+
+.input-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.risk-panel,
+.input-card,
+.legend-card {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+.dot {
+  height: 10px;
+  width: 10px;
+  display: inline-block;
+  border-radius: 50%;
+  margin-right: 5px;
+}
+
+.green { background: #16a34a; }
+.orange { background: #f59e0b; }
+.red { background: #dc2626; }
+
+.input-card,
+.risk-panel {
+  transition: all 0.3s ease;
+}
+
+.input-card:hover,
+.risk-panel:hover {
+  transform: translateY(-5px);
+}
+
+/* Button Styling */
+.btn-primary {
+  background: linear-gradient(90deg, #2563eb, #3b82f6);
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.btn-primary:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px rgba(59, 130, 246, 0.6);
+}
+
+.empty-panel {
+  height: 180px;
+}
+/* Legend Card */
+.legend-card {
+  margin-top: 20px;
+  background: rgba(30, 41, 59, 0.6);
+  padding: 15px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.05);
+}
+
+.legend-card h5 {
+  margin-bottom: 10px;
+}
+
+.legend-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.legend-row p {
+  margin: 0;
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+.confidence-bar {
+  width: 100%;
+  height: 10px;
+  background: #1e293b;
+  border-radius: 10px;
+  margin-top: 5px;
+  overflow: hidden;
+}
+
+.confidence-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #22c55e, #4ade80);
+  border-radius: 10px;
+  transition: width 0.5s ease;
+}

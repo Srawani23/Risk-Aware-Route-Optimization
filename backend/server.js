@@ -10,13 +10,11 @@ app.use(cors());
 
 let data = [];
 
-// 🔥 Load CSV dataset
 fs.createReadStream('../dataset/crime_data.csv')
   .pipe(csv())
   .on('data', (row) => data.push(row))
   .on('end', () => console.log('CSV loaded'));
 
-// 🔥 Find nearest dataset point (for main prediction)
 function findNearest(lat, lng) {
   let closest = null;
   let minDist = Infinity;
@@ -36,7 +34,6 @@ function findNearest(lat, lng) {
   return closest;
 }
 
-// 🔥 Get nearby dataset points (for recommendations & heatmap)
 function getNearbyPoints(lat, lng, radius = 0.02) {
   return data.filter(row => {
     const d = Math.sqrt(
@@ -47,21 +44,17 @@ function getNearbyPoints(lat, lng, radius = 0.02) {
   });
 }
 
-// =======================
-// ✅ MAIN ML PREDICTION
-// =======================
+
 app.post('/get-risk', async (req, res) => {
   try {
     const { latitude, longitude, time } = req.body;
 
-    // 1️⃣ Get nearest real dataset point
     const nearest = findNearest(latitude, longitude);
 
     if (!nearest) {
       return res.json({ risk: 0 });
     }
 
-    // 2️⃣ Prepare ML input
     const mlInput = {
       latitude: parseFloat(nearest.latitude),
       longitude: parseFloat(nearest.longitude),
@@ -69,13 +62,13 @@ app.post('/get-risk', async (req, res) => {
       time: time || 0
     };
 
-    // 3️⃣ Call ML model (Flask)
+    
     const response = await axios.post(
       'http://localhost:5000/predict',
       mlInput
     );
 
-    // 🔥 Dynamic heatmap (based on nearby real data)
+    
     const nearbyHeat = getNearbyPoints(latitude, longitude);
 
     const points = nearbyHeat.map(row => [
@@ -102,14 +95,11 @@ app.post('/get-risk', async (req, res) => {
 }
 });
 
-// =======================
-// 🔥 ML-BASED SAFE NEARBY
-// =======================
+
 app.post('/get-safe-nearby', async (req, res) => {
   try {
     const { latitude, longitude, time } = req.body;
 
-    // 🔥 Step 1: compute distance for ALL points
     const nearby = data.map(row => {
       const lat = parseFloat(row.latitude);
       const lng = parseFloat(row.longitude);
@@ -125,10 +115,8 @@ app.post('/get-safe-nearby', async (req, res) => {
       };
     });
 
-    // 🔥 Step 2: SORT by distance (IMPORTANT FIX)
     nearby.sort((a, b) => a.distance - b.distance);
 
-    // 🔥 Step 3: take closest 20 (NOT fixed rows anymore)
     const closest = nearby.slice(0, 20);
 
     const results = [];
@@ -154,14 +142,11 @@ app.post('/get-safe-nearby', async (req, res) => {
         confidence: response.data.confidence
       });
     }
-
-    // 🔥 Step 4: ML-based ranking
     const sorted = results.sort((a, b) => {
       if (a.risk !== b.risk) return a.risk - b.risk;
       return b.confidence - a.confidence;
     });
 
-    // 🔥 Step 5: return BEST 5
     res.json({ points: sorted.slice(0, 5) });
 
   } catch (error) {
@@ -170,7 +155,6 @@ app.post('/get-safe-nearby', async (req, res) => {
 }
 });
 
-// Start the server
 app.listen(3000, () => {
   console.log("Server running on port 3000");
 });
